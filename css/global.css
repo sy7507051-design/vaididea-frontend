@@ -1,0 +1,38 @@
+/* ===== BASE & RESET ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #121A15; }
+::-webkit-scrollbar-thumb { background: #2C5545; border-radius: 10px; }
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* Hide scrollbar on pills container */
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Interactive Cursive Logo */
+.logo-letter {
+    display: inline-block;
+    transition: transform 0.7s cubic-bezier(0.16,1,0.3,1), color 0.7s ease;
+}
+.organic-line {
+    transition: all 1s cubic-bezier(0.22,1,0.36,1);
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    opacity: 0;
+}
+.logo-container:hover .organic-line {
+    stroke-dashoffset: 0;
+    opacity: 1;
+}
+.logo-leaf-1 { transform-origin: 230px 63px; transform: scale(0) rotate(-20deg); opacity: 0; transition: all 0.7s 0.3s ease-out; }
+.logo-container:hover .logo-leaf-1 { transform: scale(1) rotate(0deg); opacity: 0.8; }
+.logo-leaf-2 { transform-origin: 150px 72px; transform: scale(0) rotate(40deg); opacity: 0; transition: all 0.7s 0.5s ease-out; }
+.logo-container:hover .logo-leaf-2 { transform: scale(1) rotate(10deg); opacity: 1; }
+.logo-cross { transform-origin: 80px 68px; transform: scale(0); opacity: 0; transition: all 1s 0.7s ease; }
+.logo-container:hover .logo-cross { transform: scale(1); opacity: 1; }
